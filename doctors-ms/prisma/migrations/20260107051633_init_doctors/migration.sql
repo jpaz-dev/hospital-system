@@ -1,0 +1,30 @@
+BEGIN TRY
+
+BEGIN TRAN;
+
+-- CreateTable
+CREATE TABLE [dbo].[Doctor] (
+    [id] NVARCHAR(1000) NOT NULL,
+    [dni] NVARCHAR(1000) NOT NULL,
+    [full_name] NVARCHAR(1000) NOT NULL,
+    [specialty] NVARCHAR(1000) NOT NULL,
+    [email] NVARCHAR(1000) NOT NULL,
+    [active] BIT NOT NULL CONSTRAINT [Doctor_active_df] DEFAULT 1,
+    [createdAt] DATETIME2 NOT NULL CONSTRAINT [Doctor_createdAt_df] DEFAULT CURRENT_TIMESTAMP,
+    [updatedAt] DATETIME2 NOT NULL,
+    CONSTRAINT [Doctor_pkey] PRIMARY KEY CLUSTERED ([id]),
+    CONSTRAINT [Doctor_dni_key] UNIQUE NONCLUSTERED ([dni])
+);
+
+COMMIT TRAN;
+
+END TRY
+BEGIN CATCH
+
+IF @@TRANCOUNT > 0
+BEGIN
+    ROLLBACK TRAN;
+END;
+THROW
+
+END CATCH

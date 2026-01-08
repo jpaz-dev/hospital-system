@@ -1,0 +1,98 @@
+
+### ***************************** PATIENTS **********************************************
+### Crear paciente
+POST http://localhost:3000/patients
+Content-Type: application/json
+
+{
+  "dni": "47595728",
+  "full_name": "JUAN PAZ VALLE",
+  "sex": "M",
+  "email": "jpaz.valles@gmail.com"
+}
+
+### Listar pacientes
+GET http://localhost:3000/patients
+
+### Obtener paciente por ID
+GET http://localhost:3000/patients/8e4bf17f-95bf-4f87-8613-bf55c77f9b09
+
+### Actualizar paciente
+PATCH http://localhost:3000/patients/8e4bf17f-95bf-4f87-8613-bf55c77f9b09
+Content-Type: application/json
+
+{
+  "email": "jpaz.valle@gmail.com"
+}
+
+### Desactivar paciente
+PATCH http://localhost:3000/patients/8e4bf17f-95bf-4f87-8613-bf55c77f9b09/desactivate
+
+
+### ***************************** DOCTORS **********************************************
+### Crear doctor
+POST http://localhost:3000/doctors
+Content-Type: application/json
+
+{
+  "dni": "47586687",
+  "full_name": "Dr. JAIME VELARDE ROJAS",
+  "specialty": "Cardiología",
+  "email": "jvelarde@hospital.com"
+}
+
+### Listar por especialidad
+GET http://localhost:3000/doctors?specialty=Cardiología
+
+### Desactivar doctor
+PATCH http://localhost:3000/doctors/2bf9ea66-89f9-42d6-9d49-b22431dff291/desactivate
+
+### ***************************** APPOINTMENTS ****************************************
+### Crear cita médica
+POST http://localhost:3000/appointments
+Content-Type: application/json
+
+{
+  "patientId": "2f7bd2e7-145a-4722-b0ed-58971ac38e2a",
+  "doctorId": "22589808-9ee5-4a64-b4aa-134154e00a76",
+  "date": "2026-01-11T10:00:00",
+  "specialty": "Cardiología"
+}
+
+### Listar citas por paciente
+GET http://localhost:3000/appointments/patient/2f7bd2e7-145a-4722-b0ed-58971ac38e2a
+
+### Listar citas por fecha
+GET http://localhost:3000/appointments/date/2026-01-11T10:00:00
+
+### Reprogramar cita
+PATCH http://localhost:3000/appointments/20d31dcb-ac7a-49f9-83a6-025822001492/reschedule
+Content-Type: application/json
+
+{
+  "date": "2026-01-20T09:30:00"
+}
+
+### Cancelar cita
+PATCH http://localhost:3000/appointments/20d31dcb-ac7a-49f9-83a6-025822001492/cancel
+
+
+### ***************************** MEDICAL RECORDS ************************************
+
+
+### Crear registro médico
+POST http://localhost:3000/medical-records
+Content-Type: application/json
+
+{
+  "patientId": "2f7bd2e7-145a-4722-b0ed-58971ac38e2a",
+  "doctorId": "22589808-9ee5-4a64-b4aa-134154e00a76",
+  "date": "2026-01-26T10:30:00",
+  "diagnosis": "Glucosa elevada",
+  "treatment": "Alimentos bajo en azúzar"
+}
+
+###
+
+### Obtener historial clínico por paciente
+GET http://localhost:3000/medical-records/patient/2f7bd2e7-145a-4722-b0ed-58971ac38e2a

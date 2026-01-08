@@ -1,0 +1,27 @@
+BEGIN TRY
+
+BEGIN TRAN;
+
+-- CreateTable
+CREATE TABLE [dbo].[MedicalRecord] (
+    [id] NVARCHAR(1000) NOT NULL,
+    [doctorId] NVARCHAR(1000) NOT NULL,
+    [patientId] NVARCHAR(1000) NOT NULL,
+    [date] DATETIME2 NOT NULL,
+    [diagnosis] NVARCHAR(1000) NOT NULL,
+    [treatment] NVARCHAR(1000) NOT NULL,
+    CONSTRAINT [MedicalRecord_pkey] PRIMARY KEY CLUSTERED ([id])
+);
+
+COMMIT TRAN;
+
+END TRY
+BEGIN CATCH
+
+IF @@TRANCOUNT > 0
+BEGIN
+    ROLLBACK TRAN;
+END;
+THROW
+
+END CATCH
